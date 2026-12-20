@@ -1,0 +1,12 @@
+{
+  "name": "sample-powerbi",
+  "private": true,
+  "scripts": {
+    "test": "node tools/test/run.js",
+    "test:dax": "node tools/test/dax.js"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

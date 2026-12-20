@@ -1,0 +1,131 @@
+table 売上
+	lineageTag: 6d1f0c1a-0000-4000-8000-000000000014
+
+	measure 売上金額 = SUM('売上'[売上額])
+		formatString: \#,0
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000161
+
+	measure 原価合計 = SUM('売上'[原価額])
+		formatString: \#,0
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000162
+
+	measure 粗利 = [売上金額] - [原価合計]
+		formatString: \#,0
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000163
+
+	measure 粗利率 = DIVIDE([粗利], [売上金額])
+		formatString: 0.0%
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000164
+
+	measure 販売数量 = SUM('売上'[数量])
+		formatString: \#,0
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000165
+
+	measure 受注件数 = DISTINCTCOUNT('売上'[受注ID])
+		formatString: \#,0
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000166
+
+	measure 客単価 = DIVIDE([売上金額], DISTINCTCOUNT('売上'[顧客ID]))
+		formatString: \#,0
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000167
+
+	measure 前年売上 = CALCULATE([売上金額], SAMEPERIODLASTYEAR('日付'[日付]))
+		formatString: \#,0
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000168
+
+	measure 前年比 = DIVIDE([売上金額] - [前年売上], [前年売上])
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000169
+
+	measure 売上構成比 = DIVIDE([売上金額], CALCULATE([売上金額], ALLSELECTED('商品')))
+		formatString: 0.0%
+		lineageTag: 6d1f0c1a-0000-4000-8000-00000000016a
+
+	measure 売上累計構成比 =
+			VAR cur = [売上金額]
+			RETURN DIVIDE(
+			    SUMX(FILTER(ALLSELECTED('商品'[商品名]), [売上金額] >= cur), [売上金額]),
+			    CALCULATE([売上金額], ALLSELECTED('商品')))
+		formatString: 0.0%
+		lineageTag: 6d1f0c1a-0000-4000-8000-00000000016b
+
+	measure ABCランク = IF([売上累計構成比] <= 0.7, "A", IF([売上累計構成比] <= 0.9, "B", "C"))
+		lineageTag: 6d1f0c1a-0000-4000-8000-00000000016c
+
+	measure 商品売上順位 = RANKX(ALLSELECTED('商品'[商品名]), [売上金額], , DESC, Dense)
+		formatString: 0
+		lineageTag: 6d1f0c1a-0000-4000-8000-00000000016d
+
+	column 受注ID
+		dataType: string
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000141
+		summarizeBy: none
+		sourceColumn: 受注ID
+
+	column 日付
+		dataType: dateTime
+		formatString: yyyy/MM/dd
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000142
+		summarizeBy: none
+		sourceColumn: 日付
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 商品ID
+		dataType: string
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000143
+		summarizeBy: none
+		sourceColumn: 商品ID
+
+	column 顧客ID
+		dataType: string
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000144
+		summarizeBy: none
+		sourceColumn: 顧客ID
+
+	column 店舗ID
+		dataType: string
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000145
+		summarizeBy: none
+		sourceColumn: 店舗ID
+
+	column 数量
+		dataType: int64
+		formatString: \#,0
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000146
+		summarizeBy: sum
+		sourceColumn: 数量
+
+	column 値引率
+		dataType: double
+		formatString: 0%
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000147
+		summarizeBy: none
+		sourceColumn: 値引率
+
+	column 売上額
+		dataType: int64
+		formatString: \#,0
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000148
+		summarizeBy: sum
+		sourceColumn: 売上額
+
+	column 原価額
+		dataType: int64
+		formatString: \#,0
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000149
+		summarizeBy: sum
+		sourceColumn: 原価額
+
+	partition 売上 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_sales.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"受注ID", type text}, {"日付", type date}, {"商品ID", type text}, {"顧客ID", type text}, {"店舗ID", type text}, {"数量", Int64.Type}, {"値引率", type number}, {"売上額", Int64.Type}, {"原価額", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

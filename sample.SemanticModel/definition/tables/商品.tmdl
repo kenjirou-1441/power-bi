@@ -1,0 +1,47 @@
+table 商品
+	lineageTag: 6d1f0c1a-0000-4000-8000-000000000011
+
+	column 商品ID
+		dataType: string
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000111
+		summarizeBy: none
+		sourceColumn: 商品ID
+
+	column 商品名
+		dataType: string
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000112
+		summarizeBy: none
+		sourceColumn: 商品名
+
+	column カテゴリ
+		dataType: string
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000113
+		summarizeBy: none
+		sourceColumn: カテゴリ
+
+	column 単価
+		dataType: int64
+		formatString: \#,0
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000114
+		summarizeBy: none
+		sourceColumn: 単価
+
+	column 原価率
+		dataType: double
+		formatString: 0%
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000115
+		summarizeBy: none
+		sourceColumn: 原価率
+
+	partition 商品 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_product.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"商品ID", type text}, {"商品名", type text}, {"カテゴリ", type text}, {"単価", Int64.Type}, {"原価率", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

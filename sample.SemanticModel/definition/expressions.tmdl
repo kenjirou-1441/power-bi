@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\kenji\OneDrive\Desktop\Ssmple-powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6d1f0c1a-0000-4000-8000-000000000001
+
+	annotation PBI_ResultType = Text
+

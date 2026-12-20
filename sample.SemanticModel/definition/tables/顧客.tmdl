@@ -1,0 +1,39 @@
+table 顧客
+	lineageTag: 6d1f0c1a-0000-4000-8000-000000000012
+
+	column 顧客ID
+		dataType: string
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000121
+		summarizeBy: none
+		sourceColumn: 顧客ID
+
+	column 顧客名
+		dataType: string
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000122
+		summarizeBy: none
+		sourceColumn: 顧客名
+
+	column 地域
+		dataType: string
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000123
+		summarizeBy: none
+		sourceColumn: 地域
+
+	column 顧客区分
+		dataType: string
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000124
+		summarizeBy: none
+		sourceColumn: 顧客区分
+
+	partition 顧客 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_customer.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"顧客ID", type text}, {"顧客名", type text}, {"地域", type text}, {"顧客区分", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

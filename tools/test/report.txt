@@ -1,0 +1,12 @@
+納品前チェック 2026-12-20T04:12:40.400Z
+PASS  スキーマ検証 (検証ファイル数)  37
+PASS  モデル参照整合性  {"refs":68,"tables":5}
+PASS  構成チェック  {"pages":3,"visuals":30}
+
+警告 4 件
+  WARN [schema(旧版で代用)] sample.Report/definition/report.json: / must NOT have additional properties 'linguisticSchemaSyncVersion'
+  WARN [schema] 公開スキーマが無いため代用: fabric/item/report/definition/page/2.2.0/schema.json -> fabric/item/report/definition/page/2.1.0/schema.json
+  WARN [schema] 公開スキーマが無いため代用: fabric/item/report/definition/report/3.5.0/schema.json -> fabric/item/report/definition/report/3.3.0/schema.json
+  WARN [schema] 公開スキーマが無いため代用: fabric/item/report/definition/visualContainer/2.16.0/schema.json -> fabric/item/report/definition/visualContainer/2.13.0/schema.json
+
+結果: OK (エラー 0 / 警告 4)

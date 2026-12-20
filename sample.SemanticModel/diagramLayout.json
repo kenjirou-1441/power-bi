@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 618.37053365870088,
+            "y": 49.741779023344066
+          },
+          "nodeIndex": "顧客",
+          "nodeLineageTag": "6d1f0c1a-0000-4000-8000-000000000012",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 127.13794943235007,
+            "y": -50
+          },
+          "nodeIndex": "商品",
+          "nodeLineageTag": "6d1f0c1a-0000-4000-8000-000000000011",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 544.13915147264288,
+            "y": 550.37456086693646
+          },
+          "nodeIndex": "店舗",
+          "nodeLineageTag": "6d1f0c1a-0000-4000-8000-000000000013",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 448.6933231084775
+          },
+          "nodeIndex": "日付",
+          "nodeLineageTag": "6d1f0c1a-0000-4000-8000-000000000015",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.19161419941338,
+            "y": 200.19646902232535
+          },
+          "nodeIndex": "売上",
+          "nodeLineageTag": "6d1f0c1a-0000-4000-8000-000000000014",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "すべてのテーブル",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "すべてのテーブル",
+  "defaultDiagram": "すべてのテーブル"
+}

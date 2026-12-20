@@ -1,0 +1,54 @@
+table 日付
+	lineageTag: 6d1f0c1a-0000-4000-8000-000000000015
+	dataCategory: Time
+
+	column 日付
+		dataType: dateTime
+		isKey
+		formatString: yyyy/MM/dd
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000151
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column 年
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000152
+		summarizeBy: none
+		sourceColumn: [年]
+
+	column 月
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000153
+		summarizeBy: none
+		sourceColumn: [月]
+
+	column 年月
+		dataType: string
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000154
+		summarizeBy: none
+		sourceColumn: [年月]
+		sortByColumn: 年月番号
+
+	column 年月番号
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6d1f0c1a-0000-4000-8000-000000000155
+		summarizeBy: none
+		sourceColumn: [年月番号]
+
+	partition 日付 = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    CALENDAR(DATE(2024,1,1), DATE(2026,12,31)),
+				    "年", YEAR([Date]),
+				    "月", MONTH([Date]),
+				    "年月", FORMAT([Date], "yyyy/MM"),
+				    "年月番号", YEAR([Date]) * 100 + MONTH([Date])
+				)
+
+	annotation PBI_ResultType = Table
+

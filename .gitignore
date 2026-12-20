@@ -1,0 +1,7 @@
+node_modules/
+
+# Power BI Desktop のローカル専用ファイル
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+Thumbs.db

@@ -1,0 +1,16 @@
+relationship 6d1f0c1a-0000-4000-8000-0000000002a1
+	fromColumn: 売上.商品ID
+	toColumn: 商品.商品ID
+
+relationship 6d1f0c1a-0000-4000-8000-0000000002a2
+	fromColumn: 売上.顧客ID
+	toColumn: 顧客.顧客ID
+
+relationship 6d1f0c1a-0000-4000-8000-0000000002a3
+	fromColumn: 売上.店舗ID
+	toColumn: 店舗.店舗ID
+
+relationship 6d1f0c1a-0000-4000-8000-0000000002a4
+	fromColumn: 売上.日付
+	toColumn: 日付.日付
+

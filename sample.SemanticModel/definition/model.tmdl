@@ -1,0 +1,23 @@
+model Model
+	culture: ja-JP
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: ja-JP
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["売上","商品","顧客","店舗","DataFolder"]
+
+ref table 売上
+ref table 商品
+ref table 顧客
+ref table 店舗
+ref table 日付
+
+ref cultureInfo ja-JP
+
