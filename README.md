@@ -166,7 +166,7 @@ node tools/test/fetch-schemas.js <$schema の URL> [...]
 3. 開いたまま `npm run test:dax` が `結果: OK` で終わる。
 4. `tools/test/report.txt` と `tools/test/report-dax.txt` を、納品物に添付する。
 
-## 開発者向け: GitHub へのプッシュ手順
+## 開発者向け: コミットと GitHub へのプッシュ手順
 
 リモートリポジトリは `https://github.com/kenjirou-1441/power-bi.git` です。
 
@@ -177,21 +177,24 @@ git init -b main
 git remote add origin https://github.com/kenjirou-1441/power-bi.git
 ```
 
-### 変更をプッシュするとき
+### 変更をコミットしてプッシュするとき
 
-1. プッシュ前に `npm test` を実行し、エラー 0 を確認する(DAX を変えた場合は `npm run test:dax` も)。
+1. コミット前に `npm test` を実行し、エラー 0 を確認する(DAX を変えた場合は `npm run test:dax` も)。
 2. 変更内容と、不要なファイルが含まれていないかを確認する。
 
    ```
    git status
+   git diff
    ```
 
-3. コミットする。メッセージは日本語で書く。
+3. コミットする。メッセージは日本語で書く。`git add .` ではなく、コミットに含めるファイルを指定すると、意図しないファイルを混ぜずに済む。
 
    ```
-   git add .
+   git add <ファイルまたはフォルダ>
    git commit -m "変更内容の説明"
    ```
+
+   コミットの結果は `git log --oneline -3` で確認できる。
 
 4. プッシュする。初回は `-u` を付けて追跡ブランチを設定する。
 
@@ -215,3 +218,4 @@ git remote add origin https://github.com/kenjirou-1441/power-bi.git
 | `data/` | 元データ（CSV） |
 | `tools/gen-data.js`、`tools/gen-report.js` | CSV とレポート定義の生成スクリプト |
 | `tools/test/` | テスト一式（上記の仕組みを参照） |
+| `docs/DAX設計書.md` | DAX メジャーと日付テーブルの設計書。メジャーを変えたら合わせて更新する |
