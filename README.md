@@ -31,6 +31,22 @@ Power BI Desktop を手で開いて目視するだけでは見落としやすい
 | **商品分析 (売れ筋)** | 売れ筋と、売上・利益率のバランス | 売上 Top10 ランキング／商品ポートフォリオ（横: 売上、縦: 粗利率、大きさ: 販売数量）／カテゴリ別ツリーマップ／商品別 売上・ABC 分析表 |
 | **顧客・地域分析** | どこ・誰が売上を作っているか | 地域別 売上・粗利／顧客区分別 売上／顧客区分別 客単価／顧客別 売上表（降順） |
 
+### 現在の画面
+
+`docs/screenshot/` に、Power BI Desktop で撮った各ページの画像を置いています。ビジュアルやメジャーを変えたら、同じファイル名で撮り直して上書きしてください。古い版は Git の履歴に残ります。
+
+**経営サマリー**
+
+![経営サマリー](docs/screenshot/01_summary.png)
+
+**商品分析 (売れ筋)**
+
+![商品分析 (売れ筋)](docs/screenshot/02_products.png)
+
+**顧客・地域分析**
+
+![顧客・地域分析](docs/screenshot/03_customers.png)
+
 ### 主な指標
 
 | 指標 | 意味 |
@@ -164,7 +180,8 @@ node tools/test/fetch-schemas.js <$schema の URL> [...]
 1. `npm test` がエラー 0 で終わる。
 2. Power BI Desktop で `sample.pbip` を開き、エラーが出ない。
 3. 開いたまま `npm run test:dax` が `結果: OK` で終わる。
-4. `tools/test/report.txt` と `tools/test/report-dax.txt` を、納品物に添付する。
+4. 見た目を変えた場合は、3 ページのスクリーンショットを撮り直し、`docs/screenshot/` を上書きする。
+5. `tools/test/report.txt` と `tools/test/report-dax.txt` を、納品物に添付する。
 
 ## 開発者向け: コミットと GitHub へのプッシュ手順
 
@@ -218,4 +235,5 @@ git remote add origin https://github.com/kenjirou-1441/power-bi.git
 | `data/` | 元データ（CSV） |
 | `tools/gen-data.js`、`tools/gen-report.js` | CSV とレポート定義の生成スクリプト |
 | `tools/test/` | テスト一式（上記の仕組みを参照） |
+| `docs/screenshot/` | 各ページのスクリーンショット（手動で撮影） |
 | `docs/DAX設計書.md` | DAX メジャーと日付テーブルの設計書。メジャーを変えたら合わせて更新する |
